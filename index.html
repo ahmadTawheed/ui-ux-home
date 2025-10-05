@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم UI/UX - أحمد توحيد</title>
+    
+    <!-- External Libraries -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - Cairo for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        /* Purple Gradient Theme */
+        .gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Navigation Bar Styles */
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Card Hover Effects */
+        .lesson-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .lesson-card:hover {
+            border-color: #667eea;
+            transform: scale(1.02);
+        }
+        
+        /* Social Media Icons */
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Feature Card */
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="navbar fixed top-0 w-full z-50 py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-palette text-3xl gradient-text"></i>
+                <span class="text-2xl font-bold gradient-text">Ahmed Tawheed</span>
+            </div>
+            <div class="hidden md:flex space-x-6 space-x-reverse">
+                <a href="#home" class="text-gray-700 hover:text-purple-600 transition">الرئيسية</a>
+                <a href="#lessons" class="text-gray-700 hover:text-purple-600 transition">الدروس</a>
+                <a href="#about" class="text-gray-700 hover:text-purple-600 transition">عن المطور</a>
+                <a href="#features" class="text-gray-700 hover:text-purple-600 transition">المميزات</a>
+            </div>
+            <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4">
+            <a href="#home" class="block py-2 text-gray-700 hover:text-purple-600">الرئيسية</a>
+            <a href="#lessons" class="block py-2 text-gray-700 hover:text-purple-600">الدروس</a>
+            <a href="#about" class="block py-2 text-gray-700 hover:text-purple-600">عن المطور</a>
+            <a href="#features" class="block py-2 text-gray-700 hover:text-purple-600">المميزات</a>
+        </div>
+    </nav>
+
+    <!-- First Section: Hero -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center" data-aos="fade-up">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 gradient-text">
+                    تعلم تصميم واجهات المستخدم
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    انطلق في رحلة تعلم احترافية في عالم UI/UX مع دورات مجانية وتفاعلية مصممة خصيصاً للمبتدئين والمحترفين
+                </p>
+                <button class="btn-primary text-white px-8 py-4 rounded-full text-lg font-semibold" onclick="scrollToSection('lessons')">
+                    ابدأ التعلم الآن
+                    <i class="fas fa-arrow-left mr-2"></i>
+                </button>
+            </div>
+            <div class="mt-16 text-center" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-laptop-code text-8xl gradient-text float-animation"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Second Section: Lessons Cards -->
+    <section id="lessons" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 gradient-text" data-aos="fade-up">
+                الدروس التعليمية
+            </h2>
+            <p class="text-xl text-gray-600 text-center mb-12" data-aos="fade-up" data-aos-delay="100">
+                15 درساً شاملاً لتعلم أساسيات وتقنيات تصميم UI/UX
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Lesson Cards -->
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-paint-brush text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">أساسيات التصميم</h3>
+                    <p class="text-gray-600 mb-4">شرح مفصّل لأساسيات التصميم مع أمثلة تطبيقية في مجال UI/UX</p>
+                    <a href="#">
+                        <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                            ابدأ التعلم
+                        </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="150">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-palette text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">العناصر البصرية وأنواعها</h3>
+                    <p class="text-gray-600 mb-4">شرح تفصيلي للعناصر البصرية وأنواعها مع أمثلة تطبيقية في مجال UI/UX</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <!-- <i class="fas fa-font text-white text-2xl"></i> -->
+                        <i class="fas fa-palette text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">نظرية الألوان</h3>
+                    <p class="text-gray-600 mb-4">شرح بالتفصيل الممل للون وعلاقته بالتصميم وUI/UX</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="250">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <!-- <i class="fas fa-layer-group text-white text-2xl"></i> -->
+                        <i class="fas fa-font text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">الخطوط</h3>
+                    <p class="text-gray-600 mb-4">شرح بالتفصيل الممل للخطوط وعلاقتها بالتصميم وUI/UX</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <!-- <i class="fas fa-mobile-alt text-white text-2xl"></i> -->
+                        <i class="fas fa-layer-group text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">التخطيط والطبقات</h3>
+                    <p class="text-gray-600 mb-4">شرح مفصل لعناصر التخطيط والطبقات في التصميم</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="350">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">التغذية البصرية</h3>
+                    <p class="text-gray-600 mb-4">تطوير الذوق البصري والمخزون المرجعي للمصمم</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-pencil-ruler text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">مقدمة عامة عن UI / UX</h3>
+                    <p class="text-gray-600 mb-4">دليل شامل لتصميم واجهات المستخدم وتجربة المستخدم — خطوة بخطوة وباللّهجة البسيطة</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="450">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-mouse-pointer text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">أدوار المصممين (UI/UX)</h3>
+                    <p class="text-gray-600 mb-4">دليل شامل لأدوار المصممين، طرق البحث، التآزر بينهم، مبادئ كل مجال، ومزايا/عيوب الدمج بينهم</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">دليل تصميم UI/UX الاحترافي</h3>
+                    <p class="text-gray-600 mb-4">نصائح عملية وأدوات حديثة لتصميم واجهات مستخدم فعّالة</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="550">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-universal-access text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">دليل تصميم UI/UX الاحترافي</h3>
+                    <p class="text-gray-600 mb-4">من الاستراتيجية إلى التنفيذ - دليل شامل لتصميم تجارب مستخدم فعالة</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-lightbulb text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">تعريف الاحتياجات، الاستراتيجية، المحتوى، النطاق، وخرائط الموقع</h3>
+                    <p class="text-gray-600 mb-4">دليل شامل لتصميم تجارب مستخدم فعالة من خلال فهم الاحتياجات وتحديد الاستراتيجية</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="650">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-tools text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">إنشاء Case Study كمصمم UI/UX</h3>
+                    <p class="text-gray-600 mb-4">دليل شامل لإنشاء دراسات حالة احترافية خطوة بخطوة</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="700">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-handshake text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Wireframes + Portfolios + AI tools</h3>
+                    <p class="text-gray-600 mb-4">دليل شامل لإنشاء Wireframes فعالة وبورتفوليو احترافي باستخدام أدوات الذكاء الاصطناعي</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="750">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-briefcase text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">دليل شامل لتحسين تجربة المستخدم (UX)</h3>
+                    <p class="text-gray-600 mb-4">شرح مفصّل (بلغة بسيطة + شوية عامية) عن كل ما يتعلق بتصميم تجربة المستخدم، مع أمثلة، اختبارات، ومواضيع للبحث أكثر</p>
+                    <a href="#">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+
+                <div class="lesson-card bg-white rounded-xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="800">
+                    <div class="gradient-card w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-rocket text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">المشاريع المتقدمة</h3>
+                    <p class="text-gray-600 mb-4">تطبيق كل ما تعلمته في مشاريع حقيقية</p>
+                    <a href="#" title="Soon Available">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold w-full">
+                        ابدأ التعلم
+                    </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Third Section: About Developer -->
+    <section id="about" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">
+                    عن المطور
+                </h2>
+                <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mt-8">
+                    <div class="mb-8">
+                        <img src="https://pps.services.adobe.com/api/profile/11311E7D67630EB30A495E78@AdobeID/image/ecc6a360-f53c-4496-b7a3-c428fd6983ce/230" alt="Ahmed Tawheed" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-purple-500">
+                        <h3 class="text-3xl font-bold mb-2">أحمد توحيد</h3>
+                        <p class="text-gray-600 text-lg">مصمم واجهات ومطور ويب متخصص في UI/UX</p>
+                    </div>
+                    
+                    <p class="text-gray-700 mb-8 leading-relaxed">
+                        شغوف بتصميم تجارب مستخدم استثنائية ومبتكرة. أسهمت في تطوير العديد من المشاريع الناجحة وأسعى دائماً لمشاركة المعرفة ومساعدة الآخرين على التطور في مجال تصميم الواجهات.
+                    </p>
+                    
+                    <div class="flex justify-center space-x-4 space-x-reverse mb-8">
+                        <a href="https://www.linkedin.com/in/ahmed-tawheed-165335252/?locale=en_US" class="social-icon gradient-card text-white w-12 h-12 rounded-full flex items-center justify-center">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com/ahmadTawheed" class="social-icon gradient-card text-white w-12 h-12 rounded-full flex items-center justify-center">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.facebook.com/ahmed.tawheed.294446?mibextid=ZbWKwL" class="social-icon gradient-card text-white w-12 h-12 rounded-full flex items-center justify-center">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://www.behance.net/ahmadtawheedgd/projects" class="social-icon gradient-card text-white w-12 h-12 rounded-full flex items-center justify-center">
+                            <i class="fab fa-behance"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4 md:space-x-reverse">
+                        <a href="https://www.behance.net/ahmadtawheedgd/projects" class="btn-primary text-white px-6 py-3 rounded-full font-semibold inline-flex items-center justify-center">
+                            <i class="fas fa-briefcase ml-2"></i>
+                            معرض الأعمال
+                        </a>
+                        <a target="_blank" href="https://drive.google.com/file/d/1DQvGUqDVLYJhKkMwF9M1WY3wzWlnsGUL/view?usp=sharing" class="gradient-secondary text-white px-6 py-3 rounded-full font-semibold inline-flex items-center justify-center">
+                            <i class="fas fa-download ml-2"></i>
+                            تحميل السيرة الذاتية
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fourth Section: Features -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 gradient-text" data-aos="fade-up">
+                مميزات المحتوى التعليمي
+            </h2>
+            <p class="text-xl text-gray-600 text-center mb-12" data-aos="fade-up" data-aos-delay="100">
+                نقدم لك أفضل تجربة تعليمية ممكنة
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gradient-card w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hand-pointer text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">محتوى تفاعلي</h3>
+                    <p class="text-gray-600">تمارين عملية ومشاريع تفاعلية لتطبيق ما تعلمته فوراً</p>
+                </div>
+
+                <div class="feature-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="150">
+                    <div class="gradient-card w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-book-open text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">بساطة الشرح</h3>
+                    <p class="text-gray-600">شرح مبسط ومنظم يناسب جميع المستويات</p>
+                </div>
+
+                <div class="feature-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gradient-card w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop-code text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">أمثلة عملية</h3>
+                    <p class="text-gray-600">أمثلة واقعية من مشاريع ناجحة في السوق</p>
+                </div>
+
+                <div class="feature-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="250">
+                    <div class="gradient-card w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-trophy text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">تحديات عملية</h3>
+                    <p class="text-gray-600">تحديات أسبوعية لاختبار مهاراتك وتطويرها</p>
+                </div>
+
+                <div class="feature-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="gradient-card w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clipboard-check text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">اختبارات تقييمية</h3>
+                    <p class="text-gray-600">اختبارات بعد كل وحدة لقياس تقدمك وفهمك</p>
+                </div>
+
+                <div class="feature-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8 text-center" data-aos="fade-up" data-aos-delay="350">
+                    <div class="gradient-card w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-search text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">مواضيع للبحث</h3>
+                    <p class="text-gray-600">مواضيع متقدمة للتعمق والبحث المستقل</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="400">
+                <div class="gradient-primary text-white px-8 py-4 rounded-full inline-block text-xl font-bold">
+                    <i class="fas fa-gift ml-2"></i>
+                    كل هذا المحتوى مجاني بالكامل!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-primary text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 space-x-reverse mb-4">
+                    <i class="fas fa-palette text-3xl"></i>
+                    <span class="text-2xl font-bold">Ahmed Tawheed</span>
+                </div>
+                <p class="mb-4">© 2025 جميع الحقوق محفوظة - تم التصميم والتطوير بواسطة أحمد توحيد</p>
+                <div class="flex justify-center space-x-4 space-x-reverse">
+                    <a href="https://www.facebook.com/ahmed.tawheed.294446?mibextid=ZbWKwL" class="hover:text-pink-300 transition">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-pink-300 transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-pink-300 transition">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Add click effect to buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+
+    <style>
+        /* Ripple effect */
+        button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: ripple-animation 0.6s ease-out;
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+</html>
